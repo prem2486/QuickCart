@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickCart - Order History</title>
+    <link rel="stylesheet" href="css/order-history.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🛒 QuickCart</h1>
+            <nav>
+                <a href="home.html">Home</a>
+                <a href="products.html">Products</a>
+                <a href="cart.html">Cart <span id="cartCount">0</span></a>
+                <a href="wishlist.html">❤️ Wishlist</a>
+                <a href="order-history.html" class="active">📋 Orders</a>
+                <a href="login.html" id="logoutBtn">Logout</a>
+            </nav>
+        </header>
+
+        <main>
+            <h2>My Order History</h2>
+            
+            <div class="order-filters">
+                <select id="orderFilter" onchange="filterOrders()">
+                    <option value="all">All Orders</option>
+                    <option value="PENDING">Pending</option>
+                    <option value="PROCESSING">Processing</option>
+                    <option value="SHIPPED">Shipped</option>
+                    <option value="DELIVERED">Delivered</option>
+                    <option value="CANCELLED">Cancelled</option>
+                </select>
+            </div>
+
+            <div id="ordersList" class="orders-list">
+                <!-- Orders will be loaded here -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Order Details Modal -->
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeOrderModal()">&times;</span>
+            <h2>Order Details</h2>
+            <div id="orderDetails"></div>
+        </div>
+    </div>
+
+    <script src="js/order-history.js"></script>
+</body>
+</html>

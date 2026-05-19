@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmation - QuickCart</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial; background: #f5f5f5; }
+        .container { max-width: 800px; margin: 50px auto; padding: 20px; }
+        .confirmation-box {
+            background: white; padding: 40px; border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1); text-align: center;
+        }
+        .success-icon { font-size: 80px; color: #28a745; margin-bottom: 20px; }
+        h1 { color: #28a745; margin-bottom: 20px; }
+        .order-number {
+            background: #f8f9fa; padding: 15px; border-radius: 5px;
+            margin: 20px 0; font-size: 1.2rem;
+        }
+        .order-number span { font-weight: bold; color: #2a5298; }
+        .buttons { margin-top: 30px; }
+        .btn {
+            display: inline-block; padding: 12px 30px; margin: 0 10px;
+            text-decoration: none; border-radius: 5px; transition: background 0.3s;
+        }
+        .btn-primary {
+            background: #2a5298; color: white;
+        }
+        .btn-primary:hover { background: #1e3c72; }
+        .btn-secondary {
+            background: #6c757d; color: white;
+        }
+        .btn-secondary:hover { background: #5a6268; }
+        .email-note {
+            margin-top: 30px; padding: 15px; background: #e8f4fd;
+            border-radius: 5px; color: #0c5460;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="confirmation-box">
+            <div class="success-icon">✅</div>
+            <h1>Order Confirmed!</h1>
+            <p>Thank you for your purchase. Your order has been successfully placed.</p>
+            
+            <div class="order-number" id="orderDetails">
+                <p>Order Number: <span id="orderId">Loading...</span></p>
+            </div>
+
+            <div class="email-note">
+                📧 A confirmation email has been sent to your email address.
+            </div>
+
+            <div class="buttons">
+                <a href="products.html" class="btn btn-primary">Continue Shopping</a>
+                <a href="order-history.html" class="btn btn-secondary">View Order History</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Get order ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const orderId = urlParams.get('orderId');
+        
+        if (orderId) {
+            document.getElementById('orderId').textContent = '#' + orderId;
+        } else {
+            document.getElementById('orderId').textContent = '#' + Math.floor(Math.random() * 10000);
+        }
+
+        // Check if user is logged in
+        if (!sessionStorage.getItem('isLoggedIn')) {
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>

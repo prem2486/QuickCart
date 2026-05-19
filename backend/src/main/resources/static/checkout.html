@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickCart - Checkout</title>
+    <link rel="stylesheet" href="css/checkout.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🛒 QuickCart</h1>
+            <nav>
+                <a href="home.html">Home</a>
+                <a href="products.html">Products</a>
+                <a href="cart.html">Cart <span id="cartCount">0</span></a>
+                <a href="login.html" id="logoutBtn">Logout</a>
+            </nav>
+        </header>
+
+        <main>
+            <div class="checkout-steps">
+                <div class="step active">1. Shipping</div>
+                <div class="step">2. Payment</div>
+                <div class="step">3. Review</div>
+            </div>
+
+            <div class="checkout-container">
+                <div class="checkout-form" id="checkoutForm">
+                    <!-- Shipping Form -->
+                    <div id="shippingSection">
+                        <h2>Shipping Address</h2>
+                        <form id="shippingForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="fullName">Full Name *</label>
+                                    <input type="text" id="fullName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">Email *</label>
+                                    <input type="email" id="email" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="address">Street Address *</label>
+                                <input type="text" id="address" required>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="city">City *</label>
+                                    <input type="text" id="city" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="state">State *</label>
+                                    <input type="text" id="state" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="zipCode">ZIP Code *</label>
+                                    <input type="text" id="zipCode" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phone">Phone Number *</label>
+                                <input type="tel" id="phone" required>
+                            </div>
+
+                            <button type="button" class="continue-btn" onclick="showPayment()">Continue to Payment</button>
+                        </form>
+                    </div>
+
+                    <!-- Payment Section (Initially Hidden) -->
+                    <div id="paymentSection" style="display: none;">
+                        <h2>Payment Method</h2>
+                        <form id="paymentForm">
+                            <div class="payment-options">
+                                <label class="payment-option">
+                                    <input type="radio" name="paymentMethod" value="credit" checked>
+                                    <span class="radio-custom"></span>
+                                    <span class="payment-label">💳 Credit Card</span>
+                                </label>
+                                <label class="payment-option">
+                                    <input type="radio" name="paymentMethod" value="debit">
+                                    <span class="radio-custom"></span>
+                                    <span class="payment-label">💳 Debit Card</span>
+                                </label>
+                                <label class="payment-option">
+                                    <input type="radio" name="paymentMethod" value="cash">
+                                    <span class="radio-custom"></span>
+                                    <span class="payment-label">💰 Cash on Delivery</span>
+                                </label>
+                            </div>
+
+                            <div id="cardDetails">
+                                <div class="form-group">
+                                    <label for="cardNumber">Card Number</label>
+                                    <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456">
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="expiryDate">Expiry Date</label>
+                                        <input type="text" id="expiryDate" placeholder="MM/YY">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="cvv">CVV</label>
+                                        <input type="text" id="cvv" placeholder="123">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="cardName">Name on Card</label>
+                                    <input type="text" id="cardName">
+                                </div>
+                            </div>
+
+                            <div class="form-buttons">
+                                <button type="button" class="back-btn" onclick="showShipping()">← Back</button>
+                                <button type="button" class="continue-btn" onclick="showReview()">Continue to Review</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Review Section (Initially Hidden) -->
+                    <div id="reviewSection" style="display: none;">
+                        <h2>Review Your Order</h2>
+                        
+                        <div class="review-section">
+                            <h3>Shipping Address</h3>
+                            <div id="reviewAddress"></div>
+                            <button class="edit-btn" onclick="showShipping()">Edit</button>
+                        </div>
+
+                        <div class="review-section">
+                            <h3>Payment Method</h3>
+                            <div id="reviewPayment"></div>
+                            <button class="edit-btn" onclick="showPayment()">Edit</button>
+                        </div>
+
+                        <div class="review-section">
+                            <h3>Order Items</h3>
+                            <div id="reviewItems"></div>
+                        </div>
+
+                        <div class="review-section">
+                            <h3>Order Summary</h3>
+                            <div id="reviewSummary"></div>
+                        </div>
+
+                        <div class="terms">
+                            <label>
+                                <input type="checkbox" id="termsCheckbox">
+                                I agree to the Terms and Conditions
+                            </label>
+                        </div>
+
+                        <button class="place-order-btn" onclick="placeOrder()" disabled id="placeOrderBtn">Place Order</button>
+                    </div>
+                </div>
+
+                <div class="order-summary-sidebar" id="orderSummary">
+                    <!-- Order summary will be loaded here -->
+                </div>
+
+                <!-- Add Stripe.js -->
+<script src="https://js.stripe.com/v3/"></script>
+
+<!-- Update the payment section to include card element -->
+<div id="cardPaymentSection" style="display: none;">
+    <div class="form-group">
+        <label for="card-element">Credit or Debit Card</label>
+        <div id="card-element" class="stripe-card-element">
+            <!-- Stripe will inject the card element here -->
+        </div>
+        <div id="card-errors" class="stripe-errors" role="alert"></div>
+    </div>
+</div>
+            </div>
+        </main>
+    </div>
+    <script src="js/checkout.js"></script>
+</body>
+</html>

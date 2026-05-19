@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickCart - Search Products</title>
+    <link rel="stylesheet" href="css/search.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🛒 QuickCart</h1>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search products..." value="">
+                <button onclick="performSearch()">🔍 Search</button>
+            </div>
+            <nav>
+                <a href="home.html">Home</a>
+                <a href="cart.html">Cart <span id="cartCount">0</span></a>
+                <a href="wishlist.html">❤️ Wishlist</a>
+                <a href="login.html" id="logoutBtn">Logout</a>
+            </nav>
+        </header>
+
+        <main>
+            <div class="search-container">
+                <!-- Filters Sidebar -->
+                <aside class="filters-sidebar">
+                    <h3>Filters</h3>
+                    
+                    <div class="filter-section">
+                        <h4>Categories</h4>
+                        <div id="categoryFilters">
+                            <!-- Categories will be loaded here -->
+                        </div>
+                    </div>
+                    
+                    <div class="filter-section">
+                        <h4>Price Range</h4>
+                        <div class="price-range">
+                            <input type="range" id="minPrice" class="price-slider" min="0" max="1000" value="0">
+                            <input type="range" id="maxPrice" class="price-slider" min="0" max="1000" value="1000">
+                            <div class="price-inputs">
+                                <input type="number" id="minPriceInput" placeholder="Min" value="0">
+                                <span>-</span>
+                                <input type="number" id="maxPriceInput" placeholder="Max" value="1000">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-section">
+                        <h4>Sort By</h4>
+                        <select id="sortBy" onchange="applyFilters()">
+                            <option value="relevance">Relevance</option>
+                            <option value="price_asc">Price: Low to High</option>
+                            <option value="price_desc">Price: High to Low</option>
+                            <option value="name_asc">Name: A to Z</option>
+                            <option value="name_desc">Name: Z to A</option>
+                        </select>
+                    </div>
+                    
+                    <button class="apply-filters" onclick="applyFilters()">Apply Filters</button>
+                    <button class="clear-filters" onclick="clearFilters()">Clear All</button>
+                </aside>
+
+                <!-- Search Results -->
+                <div class="search-results">
+                    <div class="results-header">
+                        <h2 id="resultsCount">Search Results</h2>
+                        <div class="view-options">
+                            <button class="view-btn active" onclick="setView('grid')">📱 Grid</button>
+                            <button class="view-btn" onclick="setView('list')">📋 List</button>
+                        </div>
+                    </div>
+                    
+                    <div id="searchResults" class="products-grid">
+                        <!-- Results will be loaded here -->
+                    </div>
+                    
+                    <div class="pagination" id="pagination">
+                        <!-- Pagination will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="js/search.js"></script>
+</body>
+</html>

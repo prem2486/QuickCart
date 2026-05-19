@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickCart - Product Details</title>
+    <link rel="stylesheet" href="css/product-details.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🛒 QuickCart</h1>
+            <nav>
+                <a href="home.html">Home</a>
+                <a href="products.html">Products</a>
+                <a href="cart.html">Cart <span id="cartCount">0</span></a>
+                <a href="login.html" id="logoutBtn">Logout</a>
+            </nav>
+        </header>
+
+        <main>
+            <div class="breadcrumb">
+                <a href="home.html">Home</a> > 
+                <a href="products.html">Products</a> > 
+                <span id="productCategory"></span>
+            </div>
+
+            <div class="product-details" id="productDetails">
+                <!-- Product details will be loaded here dynamically -->
+            </div>
+
+            <!-- Add this after product details -->
+<div class="reviews-section">
+    <h3>Customer Reviews</h3>
+    
+    <div class="rating-summary">
+        <div class="average-rating">
+            <span class="big-rating" id="avgRating">0.0</span>
+            <div class="stars" id="avgStars"></div>
+            <span class="review-count" id="reviewCount">(0 reviews)</span>
+        </div>
+        
+        <button class="write-review-btn" onclick="showReviewModal()">Write a Review</button>
+    </div>
+    
+    <div class="reviews-list" id="reviewsList">
+        <!-- Reviews will be loaded here -->
+    </div>
+</div>
+
+<!-- Review Modal -->
+<div id="reviewModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeReviewModal()">&times;</span>
+        <h2>Write a Review</h2>
+        <form id="reviewForm" onsubmit="submitReview(event)">
+            <input type="hidden" id="reviewId">
+            
+            <div class="rating-input">
+                <label>Your Rating:</label>
+                <div class="star-rating">
+                    <input type="radio" id="star5" name="rating" value="5" required>
+                    <label for="star5" title="5 stars">★</label>
+                    <input type="radio" id="star4" name="rating" value="4">
+                    <label for="star4" title="4 stars">★</label>
+                    <input type="radio" id="star3" name="rating" value="3">
+                    <label for="star3" title="3 stars">★</label>
+                    <input type="radio" id="star2" name="rating" value="2">
+                    <label for="star2" title="2 stars">★</label>
+                    <input type="radio" id="star1" name="rating" value="1">
+                    <label for="star1" title="1 star">★</label>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="reviewComment">Your Review:</label>
+                <textarea id="reviewComment" rows="5" required></textarea>
+            </div>
+            
+            <button type="submit" class="submit-review-btn">Submit Review</button>
+        </form>
+    </div>
+</div>
+
+            <div class="related-products">
+                <h3>Related Products</h3>
+                <div class="product-grid" id="relatedProducts">
+                    <!-- Related products will be loaded here -->
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="js/product-details.js"></script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickCart - Products</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial; background: #f5f5f5; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        header {
+            background: #2a5298; color: white; padding: 20px; border-radius: 10px;
+            margin-bottom: 30px; display: flex; justify-content: space-between; align-items: center;
+        }
+        nav a { color: white; text-decoration: none; margin-left: 20px; padding: 8px 15px; }
+        nav a:hover { background: #1e3c72; border-radius: 5px; }
+        h2 { color: #333; margin-bottom: 20px; }
+        .products-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px;
+        }
+        .product-card {
+            background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.3s; cursor: pointer;
+        }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+        .product-card img { width: 100%; height: 200px; object-fit: cover; }
+        .product-info { padding: 15px; }
+        .product-info h3 { font-size: 1.1rem; margin-bottom: 8px; color: #333; }
+        .product-category { color: #666; font-size: 0.9rem; margin-bottom: 8px; }
+        .product-price { color: #2a5298; font-weight: bold; font-size: 1.2rem; margin-bottom: 8px; }
+        .add-to-cart-btn {
+            width: 100%; padding: 8px; background: #28a745; color: white; border: none;
+            border-radius: 5px; cursor: pointer; transition: background 0.3s;
+        }
+        .add-to-cart-btn:hover { background: #218838; }
+        .loading { text-align: center; padding: 50px; font-size: 1.2rem; color: #666; }
+        .no-products { text-align: center; padding: 50px; color: #666; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🛒 QuickCart</h1>
+            <nav>
+                <a href="home.html">Home</a>
+                <a href="products.html">Products</a>
+                <a href="cart.html">Cart</a>
+                <a href="login.html" id="logoutBtn">Logout</a>
+            </nav>
+        </header>
+
+        <main>
+            <h2>Our Products</h2>
+            <div id="productsContainer" class="products-grid">
+                <div class="loading">Loading products...</div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Check if user is logged in
+        document.addEventListener('DOMContentLoaded', function() {
+            const isLoggedIn = sessionStorage.getItem('isLoggedIn');
+            if (!isLoggedIn) {
+                window.location.href = 'login.html';
+                return;
+            }
+            loadProducts();
+            updateCartCount();
+        });
+
+        async function loadProducts() {
+            try {
+                const response = await fetch('http://localhost:8080/api/products');
+                const products = await response.json();
+                displayProducts(products);
+            } catch (error) {
+                document.getElementById('productsContainer').innerHTML = 
+                    '<div class="no-products">Error loading products. Make sure backend is running.</div>';
+            }
+        }
+
+        function displayProducts(products) {
+            const container = document.getElementById('productsContainer');
+            
+            if (products.length === 0) {
+                container.innerHTML = '<div class="no-products">No products available. Add some via admin API.</div>';
+                return;
+            }
+            
+            container.innerHTML = products.map(product => `
+                <div class="product-card" onclick="viewProduct(${product.id})">
+                    <img src="${product.imageUrl || 'https://via.placeholder.com/250'}" alt="${product.name}">
+                    <div class="product-info">
+                        <h3>${product.name}</h3>
+                        <div class="product-category">${product.category || 'Uncategorized'}</div>
+                        <div class="product-price">$${product.price}</div>
+                        <button class="add-to-cart-btn" onclick="event.stopPropagation(); addToCart(${product.id})">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function viewProduct(id) {
+            window.location.href = `product-details.html?id=${id}`;
+        }
+
+        async function addToCart(productId) {
+            try {
+                const response = await fetch(`http://localhost:8080/api/products/${productId}`);
+                const product = await response.json();
+                
+                let cart = JSON.parse(localStorage.getItem('cart')) || [];
+                const existingItem = cart.find(item => item.productId === productId);
+                
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cart.push({
+                        productId: productId,
+                        name: product.name,
+                        price: product.price,
+                        quantity: 1,
+                        imageUrl: product.imageUrl
+                    });
+                }
+                
+                localStorage.setItem('cart', JSON.stringify(cart));
+                alert('✅ Product added to cart!');
+                updateCartCount();
+            } catch (error) {
+                alert('Error adding to cart');
+            }
+        }
+
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const cartLink = document.querySelector('a[href="cart.html"]');
+            if (cartLink) {
+                cartLink.innerHTML = `Cart (${totalItems})`;
+            }
+        }
+
+        // Logout
+        document.getElementById('logoutBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            sessionStorage.clear();
+            window.location.href = 'login.html';
+        });
+    </script>
+</body>
+</html>

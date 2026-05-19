@@ -1,0 +1,110 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Card */
+.login-box, .register-box{
+    background: white;
+    padding: 50px;
+    border-radius: 10px;
+    width: 300px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+h1{
+    margin-left: 110px;
+    font-size: 1.9  rem;
+    width: 50px;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+h2 {
+    font-size: 2.3rem;
+    color: darkblue;
+    margin-top: 8px;
+    margin-left: 110px;
+    width: 50px;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px; 
+}
+
+/* Logo */
+img {
+    width: 40px;
+}
+
+/* Inputs */
+input {
+    width: 80%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    transition: all 0.3s ease-in-out;
+}
+
+/* Smooth input focus */
+input:focus {
+    transform: scale(1.02);
+    box-shadow: 0 0 6px rgba(42, 82, 152, 0.4);
+    outline: none;
+}
+
+/* Button */
+button {
+    width: 60%;
+    padding: 12px;
+    background: #2a5298;
+    color: white;
+    border: none;
+    border-radius: 14px;
+    margin-top: 20px;
+    cursor: pointer;
+    transition: all 0.4s ease-in-out;
+}
+
+/* Merged hover */
+button:hover {
+    background: #1e3c72;
+    transform: scale(1.07);
+    box-shadow: 0 10px 20px rgba(77, 147, 204, 0.5);
+}
+
+/* Link */
+.link {
+    position: relative;
+    color: #2a5298; /* FIXED */
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* smooth underline */
+.link::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    left: 50%;
+    bottom: -3px;
+    background: #2a5298;
+    transition: all 0.4s ease-in-out;
+    transform: translateX(-50%);
+}
+
+/* Hover effect */
+.link:hover::after {
+    width: 100%;
+}

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <script src="js/register.js"></script>
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+    <div class="register-box">
+        <h2><img src="logo.png"> QuickCart </h2>
+        <h1> Register </h1>
+
+        <form onsubmit="return validateExisting()">
+            <input type="text" id="name" placeholder="Name" required>
+            <input type="text" id="email" placeholder="Email" required>
+            <input type="password" placeholder="Password" required>
+            <input type="password" id="confirm" placeholder="Confirm Password" required>
+
+            <button type="submit">Register</button>
+        </form>
+
+        <p>
+            Already have an account? 
+            <a href="login.html" class="link">Login</a>
+        </p>
+    </div>
+    
+</body>
+</html>
